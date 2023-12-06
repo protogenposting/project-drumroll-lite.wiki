@@ -1,0 +1,7 @@
+Well hello there! 
+
+Welcome to the project drumroll lite (or pdl as we'll call it from now on) WIKI!!!!
+
+For a basic setup tutorial go HERE
+
+Have fun!
