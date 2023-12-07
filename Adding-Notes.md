@@ -9,7 +9,7 @@ The note functions are all handled in the step event of stats, in the "hitting n
 
 to detect your note type simply add this code after line 58 or 96.
 
-`if(notes[i].type==1)
+`if(notes[i].type==<note type>)
 {
    if(keyboard_check_pressed(global.lanekeys[notes[i].lane])/*&&!lanesHit[notes[i].lane]||editor.botplay&&scoreFromHit>=100 uncomment this and remove this text to allow this note to be hit in botplay*/)
    {
@@ -17,7 +17,7 @@ to detect your note type simply add this code after line 58 or 96.
    }
 }`
 
-you can replace 1 in the first line with whatever you want your type id to be. 
+you can replace <note type> in the first line with whatever you want your type id to be. 
 
 you can now add whatever code you want where the comment says.
 
@@ -27,11 +27,15 @@ for note rendering go to line 23 of the draw event of stats.
 
 add this code for your note type.
 
-`if(notes[shownNotes[i]].type==1)
+`if(notes[shownNotes[i]].type==<note type>)
 {
-	draw_sprite(<INSERT SPRITE HERE>,0,_x,_y)
+	draw_note_<note type>(_x,_y)
 }`
 
-simply add the sprite you want rendered at "<INSERT SPRITE HERE>" and you're good to go!
+then go up to the top of the script and add a function for your note type.
 
-if you want to add any other flash effects, go ahead.
+`function draw_note_<note type>(_x,_y){
+	draw_sprite(<insert sprite for your note here.>,0,_x,_y)
+}`
+
+if you want to add any other flashy effects, go ahead.
